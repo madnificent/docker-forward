@@ -21,7 +21,7 @@ port `SOURCE_PORT` inside the container will be forwarded to the target host and
 The following will forward local host traffic from port 8080 to target host 10.32.0.1 and port 27017.
 
 ```
-docker run -e TARGET_HOST=10.32.0.1 -e TARGET_PORT=27017 -p 8080:80 madnificent/port-forward
+docker run -e TARGET_HOST=10.32.0.1 -e TARGET_PORT=27017 -p 8080:80 madnificent/forward
 ```
 
 ### Docker Compose
