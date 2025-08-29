@@ -1,7 +1,14 @@
-pipeline:
+steps:
   build-and-push:
-    image: plugins/docker
+    image: woodpeckerci/plugin-docker-buildx
     settings:
       repo: "${CI_REPO_OWNER}/${CI_REPO_NAME##docker-}"
-    tags: latest
-    secrets: [docker_username, docker_password]
+      tags: latest
+      platforms: linux/amd64, linux/arm64
+      username:
+        from_secret: docker_username
+      password:
+        from_secret: docker_password
+when:
+  - event: push
+    branch: [master]
